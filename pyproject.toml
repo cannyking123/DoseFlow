@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doseflow-ct"
+version = "1.0.0"
+description = "DoseFlow: dose-indexed flow matching for low-dose CT denoising"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1", "numpy>=1.23"]
+
+[project.optional-dependencies]
+preprocessing = ["SimpleITK>=2.2", "scipy>=1.9", "pydicom>=2.4", "matplotlib>=3.6", "tqdm>=4.64"]
+
+[project.scripts]
+doseflow = "cdfm_ldct.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cdfm_ldct*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"cdfm_ldct.baselines" = ["README.md", "LICENSE.Restormer.txt"]
