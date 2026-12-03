@@ -7,7 +7,6 @@ DoseFlow restores low-dose CT by integrating a shared conditional velocity field
 - **DoseFlow-S** takes one low-dose CT volume, its relative dose, and the anatomical region.
 - **DoseFlow-M** uses those inputs plus auxiliary low-dose CT observations of the **same case**, spatially aligned with the source.
 
-The repository does not include model weights, CT data, or predictions.
 
 ![DoseFlow overview showing dose-dependent flow start coordinates and the DoseFlow-M auxiliary CT encoder.](docs/overview.svg)
 
