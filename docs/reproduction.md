@@ -1,4 +1,4 @@
-# Reproducing the DoseFlow experiments
+# Training and evaluation protocols
 
 Prepare the case-disjoint manifests described in the [main README](../README.md). The study used a 256 × 256 in-plane grid and retained through-plane sampling. The [preprocessing guide](../preprocessing/README.md) describes the optional CT preparation tools.
 
@@ -24,7 +24,7 @@ doseflow benchmark --variant s --checkpoint runs/s/best.pt --manifest test.jsonl
 doseflow benchmark --variant m --checkpoint runs/m/best.pt --manifest test.jsonl --dose-set all28 --output-dir scores/all28_m
 ```
 
-Use `--dose-set manifest` for an external evaluation manifest to score the doses listed for each case.
+For a user-supplied evaluation manifest, `--dose-set manifest` scores the doses listed for each case.
 
 - Inference uses sliding windows with 25% overlap and uniform averaging. The predictions are not clipped after inference.
 - For the DoseFlow-M benchmark, select the three highest remaining doses from 10%, 17%, 25%, and 50% after excluding the source dose and source image. Pass the selected images in ascending dose order. A 50% source uses 10%, 17%, and 25%. Each of the additional 20 doses uses 17%, 25%, and 50%. The normal-dose reference is used for scoring.
