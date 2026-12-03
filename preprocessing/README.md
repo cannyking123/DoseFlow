@@ -7,19 +7,19 @@ Run the commands from the repository root after installing the optional dependen
 `extract_projection.py` reads a CT projection series and prepares the projection metadata and photon-statistics inputs used by the simulator.
 
 ```bash
-python preprocessing/extract_projection.py --projection-dir /path/to/projection_series --output-dir prepared/case_001
+python preprocessing/extract_projection.py --projection-dir /path/to/projection_series --output-dir prepared/chest_case_001
 ```
 
 ## Simulate additional dose levels
 
-`simulate_ldct.py` implements the projection-informed, residual-calibrated V2.2 simulator. Use authorized, aligned low-dose and normal-dose NIfTI pairs for residual and noise power spectrum calibration. For the projection-informed branch, provide the case directory with projection metadata and the corresponding photon-statistics arrays.
+`simulate_ldct.py` implements the projection-informed, residual-calibrated V2.2 simulator. Use authorized, aligned low-dose and normal-dose NIfTI pairs for residual and noise power spectrum calibration. For the projection-informed branch, provide the case directory with projection metadata and the corresponding photon-statistics arrays. The example uses an existing 10% low-dose chest CT as the reference.
 
 ```bash
-python preprocessing/simulate_ldct.py --full-nii /path/to/ndct.nii.gz --low-nii /path/to/official_ldct.nii.gz \
-  --case-dir prepared/case_001 --output-dir simulated/case_001 --dose 1.0 0.10 0.17 0.25 0.50
+python preprocessing/simulate_ldct.py --full-nii /path/to/ndct.nii.gz --low-nii /path/to/chest_ldct_10pct.nii.gz \
+  --case-dir prepared/chest_case_001 --output-dir simulated/chest_case_001 --reference-dose 0.10 --dose 1.0 0.10 0.17 0.25 0.50
 ```
 
-Set `--reference-dose` to the true dose fraction of the official low-dose reference if it cannot be inferred from the case metadata or identifier. Including `1.0` exports the reference. Inspect each case report to see whether the projection-informed branch ran. Missing projection inputs can trigger residual-only scaling.
+`--reference-dose 0.10` gives the actual dose fraction of the existing low-dose CT passed through `--low-nii`. `--dose` lists the output dose fractions to simulate. Including `1.0` exports the normal-dose reference. Inspect each case report to see whether the projection-informed branch ran. Missing projection inputs can trigger residual-only scaling.
 
 ## Calibrate by anatomical region
 
