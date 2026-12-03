@@ -2,12 +2,14 @@
 
 ## Overview
 
-DoseFlow restores low-dose CT with a conditional velocity field that integrates from the input dose coordinate toward the full-dose coordinate.
+DoseFlow restores low-dose CT by integrating a shared conditional velocity field from the source-dose coordinate to the normal-dose reference coordinate.
 
 - **DoseFlow-S** takes one low-dose CT volume, its relative dose, and the anatomical region.
 - **DoseFlow-M** uses those inputs plus auxiliary low-dose CT observations of the **same case**, spatially aligned with the source.
 
 The repository does not include model weights, CT data, or predictions.
+
+![DoseFlow overview showing dose-dependent flow start coordinates and the DoseFlow-M auxiliary CT encoder.](docs/overview.svg)
 
 ## Installation
 
@@ -46,7 +48,7 @@ doseflow train --variant s --train-manifest train.jsonl --val-manifest val.jsonl
 doseflow train --variant m --train-manifest train.jsonl --val-manifest val.jsonl --output-dir runs/m
 ```
 
-Restore a volume using a checkpoint produced by training. The DoseFlow-M example uses three aligned auxiliary volumes at different doses from the same case.
+Restore a volume using a checkpoint produced by training.
 
 ```bash
 doseflow infer --variant s --checkpoint runs/s/best.pt --source ct/input.npy --region chest --dose 0.10 --output restored_s.npy
@@ -55,9 +57,11 @@ doseflow infer --variant m --checkpoint runs/m/best.pt --source ct/input.npy --r
   --aux 0.17 ct/d17.npy --aux 0.25 ct/d25.npy --aux 0.50 ct/d50.npy --output restored_m.npy
 ```
 
+For DoseFlow-M, the released CLI excludes the source dose and source file from the supplied 10%, 17%, 25%, and 50% dose bank and selects the three highest eligible doses. It requires three distinct, spatially aligned auxiliary CTs from the same case and raises an error if fewer than three are eligible. The paper evaluates other auxiliary counts in a separate ablation.
+
 The commands assume normalized input. Add `--scale hu` for raw HU volumes and `--output-scale hu` if you want to save the prediction in HU.
 
-## Reproduction & baselines
+## Training, evaluation & baselines
 
-- [Reproducing the paper experiments](docs/reproduction.md) covers which model and checkpoint each experiment used, the training schedules, and the evaluation protocol.
+- [Training and evaluation protocols](docs/reproduction.md) describes the Mayo checkpoint mapping, training schedules, and benchmark usage.
 - [Baseline implementations and adapters](cdfm_ldct/baselines/README.md) documents the eight comparison methods.
